@@ -1,0 +1,14 @@
+{
+  "email_to": ["you@example.com"],
+  "check_interval_minutes": 5,
+  "news_check_minutes": 15,
+  "closed_market_report_hours": 4,
+  "unusual_volume_multiple": 1.5,
+  "account_size": 10000,
+  "risk_per_trade_pct": 1,
+  "market_context": ["SPY", "QQQ"],
+  "stocks": [
+    {"symbol": "ARDX", "low": 2.93, "high": 3.23, "stop_loss": 2.86, "buy_price": null, "quantity": null},
+    {"symbol": "CHRS", "low": 0.35, "high": 0.39, "stop_loss": 0.34, "buy_price": null, "quantity": null}
+  ]
+}

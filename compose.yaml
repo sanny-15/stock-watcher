@@ -1,0 +1,34 @@
+services:
+  config-init:
+    image: ${STOCK_WATCHER_IMAGE:-stock-watcher:latest}
+    command:
+      - python
+      - -c
+      - "from pathlib import Path; import shutil; target=Path('/config/config.json'); source=Path('/seed/config.json'); shutil.copyfile(source, target) if not target.exists() else None"
+    restart: "no"
+    volumes:
+      - ./config.json:/seed/config.json:ro
+      - watcher-config:/config
+
+  stock-watcher:
+    image: ${STOCK_WATCHER_IMAGE:-stock-watcher:latest}
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      CONFIG_FILE: /config/config.json
+      DASHBOARD_HOST: 0.0.0.0
+      STATE_FILE: /data/state.json
+    volumes:
+      - watcher-config:/config
+      - watcher-data:/data
+    ports:
+      - "127.0.0.1:8765:8765"
+    command: ["python", "monitor.py", "--dashboard"]
+    depends_on:
+      config-init:
+        condition: service_completed_successfully
+
+volumes:
+  watcher-config:
+  watcher-data:

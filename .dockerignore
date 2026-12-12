@@ -1,0 +1,7 @@
+.env
+.venv
+__pycache__
+*.py[cod]
+state.json
+config.json
+.DS_Store
